@@ -15,23 +15,17 @@ Outside food is not permitted. Restaurant hours and menus may change.
 Guests must respect hotel rules and other guests. Damage to hotel property is chargeable.
 
 The hotel handles personal information securely. See the privacy policy for details.`,
- privacy:`Published privacy policy · February 2026
+ privacy:`Published privacy policy · December 2026
 
-The hotel collects your name, email, phone number, and reservation details when you book or contact the team. These details support reservations, confirmations, guest service, and updates about your stay.
+The hotel uses your name and the contact details and messages you choose to send to answer enquiries. For a stay, dining or event request, it uses dates, room or event choices, party size and any preferences to check availability and confirm arrangements. It uses the guest name, booking reference and requested change to assist with existing reservations.
 
-The hotel uses security measures to protect personal information against unauthorized access, misuse, and disclosure. It does not sell, trade, or rent personal information. Disclosure may be required by law.
+The website prepares your message in your browser. Opening it gives WhatsApp the draft, and Mithila Heritage receives the message and your WhatsApp contact details when you send it. WhatsApp has its own privacy terms. Vercel hosts the website and may process IP addresses and request data to deliver and secure it.
 
-The website may use cookies for functionality and traffic analysis. Your browser lets you control cookies.
+At check-in, the hotel may ask for identification to verify guest details and meet legal requirements. Public areas may have CCTV for guest and staff safety. Please keep identity documents, payment details and personal information about children out of enquiry messages.
 
-Payment gateways handle payment transactions. The hotel does not store sensitive card details on its servers.
+The hotel may still hold historical account, reservation, payment-reference and contact records from its former online booking service. The current site handles new reservations through the hotel team. The hotel uses historical records for existing booking support, payment reconciliation, accounting, legal duties and disputes where applicable.
 
-You can contact the hotel to access, correct, review, or request deletion of your personal information. Reception and the hotel's official contact channels can also answer privacy questions.
-
-Reservations depend on availability and confirmation. Guests must provide accurate details; cancellation conditions may apply and completed payments are non-refundable.
-
-Public areas may have CCTV for guest and staff safety.
-
-This policy may change; updates will appear on the hotel's policy page.`,
+The hotel keeps enquiry and booking information as needed to respond, manage stays and meet legal, accounting, safety and dispute-resolution requirements where applicable. It may disclose information when required by law.`,
  cancellationPolicy:`Cancellation & refund policy · October 2026
 
 Once a payment is successfully completed, the full amount paid is final and non-refundable. No full or partial refund will be issued after payment has been completed.
