@@ -29,11 +29,11 @@ export default function PrivacyNotice({purpose}) {
 
   return (
     <div className="form-note">
-      <p>{english} Opening the draft shares it with WhatsApp. The hotel receives it when you tap Send. Leave out IDs, payment details and information about children. <Link to="/policies/privacy#privacy-rights">Privacy rights, withdrawal and complaints</Link>.</p>
-      <details lang="hi">
-        <summary>हिन्दी में सूचना</summary>
-        <p>{hindi} ड्राफ़्ट खोलने पर वह WhatsApp के साथ साझा होता है। भेजने पर होटल को संदेश मिलता है। <Link to="/policies/privacy#privacy-rights">गोपनीयता अधिकार, सहमति वापसी और शिकायत</Link>।</p>
-      </details>
+      <div data-privacy-language>
+        <div data-privacy-copy="en"><p>{english} Opening the draft shares it with WhatsApp. The hotel receives it when you tap Send. Leave out IDs, payment details and information about children. <Link to="/policies/privacy#privacy-rights">Privacy rights, withdrawal and complaints</Link>.</p></div>
+        <div data-privacy-copy="hi" lang="hi" hidden><p>{hindi} ड्राफ़्ट खोलने पर वह WhatsApp के साथ साझा होता है। भेजने पर होटल को संदेश मिलता है। पहचान-पत्र, भुगतान विवरण और बच्चों की निजी जानकारी शामिल न करें। <Link to="/policies/privacy#privacy-rights">गोपनीयता अधिकार, सहमति वापसी और शिकायत</Link>।</p></div>
+        <button type="button" className="site-privacy-link" data-privacy-language-toggle>View in Hindi</button>
+      </div>
     </div>
   );
 }
