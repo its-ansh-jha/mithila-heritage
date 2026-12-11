@@ -1,15 +1,16 @@
 const config = document.querySelector('[data-site-privacy]');
-const storageKey = 'website-privacy-essentials-v1';
+const storageKey = 'website-privacy-choice-v2';
 const preferenceLifetime = 180 * 24 * 60 * 60 * 1000;
 
 const copy = {
   en: {
     title: 'Cookies & privacy',
     settingsTitle: 'Cookie settings',
-    description: 'We save your privacy choice in this browser. This site uses essential storage only.',
+    description: 'Essential storage only.',
     settings: 'Cookie settings',
-    essentials: 'Continue with essentials',
-    close: 'Dismiss cookie notice',
+    essentials: 'Use essentials',
+    reject: 'Reject',
+    close: 'Reject optional cookies and close',
     privacy: 'Privacy notice',
     essentialLabel: 'Essential storage',
     essentialStatus: 'Always on',
@@ -23,10 +24,11 @@ const copy = {
   hi: {
     title: 'कुकीज़ और गोपनीयता',
     settingsTitle: 'कुकी सेटिंग्स',
-    description: 'हम आपकी गोपनीयता पसंद इस ब्राउज़र में सहेजते हैं। यह साइट केवल ज़रूरी स्टोरेज का उपयोग करती है।',
+    description: 'केवल ज़रूरी स्टोरेज।',
     settings: 'कुकी सेटिंग्स',
-    essentials: 'केवल ज़रूरी स्टोरेज के साथ जारी रखें',
-    close: 'कुकी सूचना बंद करें',
+    essentials: 'ज़रूरी स्टोरेज रखें',
+    reject: 'अस्वीकार करें',
+    close: 'वैकल्पिक कुकीज़ अस्वीकार करें और सूचना बंद करें',
     privacy: 'गोपनीयता सूचना',
     essentialLabel: 'ज़रूरी स्टोरेज',
     essentialStatus: 'हमेशा चालू',
@@ -41,8 +43,11 @@ const copy = {
 
 function hasSavedPreference() {
   try {
+    // Version 1 could save an essentials choice merely by closing settings.
+    window.localStorage.removeItem('website-privacy-essentials-v1');
     const saved = JSON.parse(window.localStorage.getItem(storageKey));
-    return saved?.choice === 'essentials' && saved.expiresAt > Date.now();
+    return (saved?.choice === 'essentials' || saved?.choice === 'rejected') &&
+      saved.expiresAt > Date.now();
   } catch {
     return false;
   }
@@ -68,19 +73,24 @@ panel.innerHTML = `
       <dd data-site-privacy-copy="optionalDescription"></dd>
     </div>
   </dl>
-  <div class="site-privacy-actions">
-    <button type="button" class="site-privacy-action" data-site-privacy-settings data-site-privacy-copy="settings"></button>
+  <div class="site-privacy-actions" data-site-privacy-actions>
+    <button type="button" class="site-privacy-action" data-site-privacy-reject data-site-privacy-copy="reject"></button>
     <button type="button" class="site-privacy-action site-privacy-primary" data-site-privacy-confirm data-site-privacy-copy="essentials"></button>
   </div>
   <div class="site-privacy-links">
-    <a class="site-privacy-link" data-site-privacy-copy="privacy"></a>
+    <button type="button" class="site-privacy-link" data-site-privacy-settings data-site-privacy-copy="settings"></button>
+    <button type="button" class="site-privacy-link" data-site-privacy-done data-site-privacy-copy="done" hidden></button>
+    <a class="site-privacy-link" data-site-privacy-copy="privacy" hidden></a>
     <button type="button" class="site-privacy-link" data-site-privacy-translate lang="en">View in Hindi</button>
   </div>`;
 
 const title = panel.querySelector('h2');
 const summary = panel.querySelector('[data-site-privacy-summary]');
 const options = panel.querySelector('[data-site-privacy-options]');
+const actions = panel.querySelector('[data-site-privacy-actions]');
 const settings = panel.querySelector('[data-site-privacy-settings]');
+const done = panel.querySelector('[data-site-privacy-done]');
+const reject = panel.querySelector('[data-site-privacy-reject]');
 const confirm = panel.querySelector('[data-site-privacy-confirm]');
 const dismiss = panel.querySelector('[data-site-privacy-dismiss]');
 const translate = panel.querySelector('[data-site-privacy-translate]');
@@ -104,11 +114,13 @@ function renderPanel() {
       `${labels.essentialDescription} ${copy[language].motionDescription}`;
   }
   title.textContent = settingsOpen ? labels.settingsTitle : labels.title;
-  confirm.textContent = settingsOpen ? labels.done : labels.essentials;
   dismiss.setAttribute('aria-label', labels.close);
   summary.hidden = settingsOpen;
   options.hidden = !settingsOpen;
+  actions.hidden = settingsOpen;
   settings.hidden = settingsOpen;
+  done.hidden = !settingsOpen;
+  privacyLink.hidden = !settingsOpen;
   translate.textContent = language === 'en' ? 'View in Hindi' : 'View in English';
 }
 
@@ -120,10 +132,10 @@ function openPanel({ showSettings = false, trigger } = {}) {
   if (trigger) title.focus();
 }
 
-function closePanel() {
+function saveChoice(choice) {
   try {
     window.localStorage.setItem(storageKey, JSON.stringify({
-      choice: 'essentials',
+      choice,
       expiresAt: Date.now() + preferenceLifetime,
     }));
   } catch {
@@ -139,14 +151,20 @@ settings.addEventListener('click', () => {
   renderPanel();
   title.focus();
 });
-confirm.addEventListener('click', closePanel);
-dismiss.addEventListener('click', closePanel);
+done.addEventListener('click', () => {
+  settingsOpen = false;
+  renderPanel();
+  settings.focus();
+});
+confirm.addEventListener('click', () => saveChoice('essentials'));
+reject.addEventListener('click', () => saveChoice('rejected'));
+dismiss.addEventListener('click', () => saveChoice('rejected'));
 translate.addEventListener('click', () => {
   language = language === 'en' ? 'hi' : 'en';
   renderPanel();
 });
 panel.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closePanel();
+  if (event.key === 'Escape') saveChoice('rejected');
 });
 
 document.addEventListener('click', (event) => {
