@@ -8,22 +8,21 @@
   --privacy-font: var(--sans, sans-serif);
   --privacy-heading: var(--serif, Georgia);
   --privacy-title-weight: 400;
-  --privacy-mobile-bottom: 82px;
 }
 
 .site-privacy-panel {
   position: fixed;
   z-index: 85;
-  inset-inline-start: max(18px, env(safe-area-inset-left));
-  inset-block-end: max(18px, env(safe-area-inset-bottom));
+  inset-inline-end: max(14px, env(safe-area-inset-right));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
   box-sizing: border-box;
-  width: min(440px, calc(100% - 36px));
+  width: min(300px, calc(100% - 28px));
   max-height: calc(100dvh - 110px);
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--privacy-line);
   border-radius: var(--privacy-radius, 12px);
-  padding: 20px;
+  padding: 13px 15px;
   background: var(--privacy-surface);
   color: var(--privacy-ink);
   box-shadow: 0 12px 44px #0005;
@@ -33,20 +32,20 @@
 [data-privacy-language] [hidden] { display: none !important; }
 
 .site-privacy-panel h2 {
-  margin: 0 36px 8px 0;
-  font: var(--privacy-title-weight, 600) 24px/1.2 var(--privacy-heading, var(--privacy-font));
+  margin: 0 32px 4px 0;
+  font: var(--privacy-title-weight, 600) 19px/1.2 var(--privacy-heading, var(--privacy-font));
   letter-spacing: -0.02em;
   color: inherit;
 }
 .site-privacy-panel p { margin: 0; color: var(--privacy-muted); font: inherit; }
 .site-privacy-close {
   position: absolute;
-  inset-block-start: 8px;
-  inset-inline-end: 8px;
+  inset-block-start: 2px;
+  inset-inline-end: 3px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border: 0;
   border-radius: 5px;
   color: inherit;
@@ -59,17 +58,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 9px;
-  margin-top: 14px;
+  margin-top: 8px;
 }
-.site-privacy-links { gap: 16px; margin-top: 9px; font-size: 12px; }
+.site-privacy-links { gap: 4px 12px; margin-top: 4px; font-size: 12px; }
 .site-privacy-action {
-  min-height: 42px;
+  min-height: 36px;
   border: 1px solid var(--privacy-line);
   border-radius: var(--privacy-button-radius, 6px);
-  padding: 8px 12px;
+  padding: 5px 10px;
   background: transparent;
   color: var(--privacy-ink);
-  font: 600 13px/1.3 var(--privacy-font);
+  font: 600 12px/1.3 var(--privacy-font);
   cursor: pointer;
 }
 .site-privacy-primary {
@@ -101,12 +100,16 @@
 }
 @media (max-width: 520px) {
   .site-privacy-panel {
-    width: calc(100% - 28px);
-    inset-inline-start: 14px;
-    inset-block-end: max(var(--privacy-mobile-bottom, 14px), env(safe-area-inset-bottom));
-    padding: 17px;
+    width: clamp(186px, 59vw, 290px);
+    inset-inline-end: max(6px, env(safe-area-inset-right));
+    inset-block-end: max(5px, env(safe-area-inset-bottom));
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
   }
-  .site-privacy-actions { gap: 7px; }
-  .site-privacy-action { flex-grow: 1; }
+  .site-privacy-panel h2 { font-size: 16px; }
+  .site-privacy-actions { margin-top: 5px; gap: 6px; }
+  .site-privacy-action { flex-grow: 1; min-height: 32px; padding-inline: 7px; }
+  .site-privacy-links { margin-top: 2px; font-size: 11px; }
 }
 @media print { .site-privacy-panel { display: none !important; } }
