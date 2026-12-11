@@ -100,16 +100,18 @@
 }
 @media (max-width: 520px) {
   .site-privacy-panel {
-    width: clamp(186px, 59vw, 290px);
-    inset-inline-end: max(6px, env(safe-area-inset-right));
-    inset-block-end: max(5px, env(safe-area-inset-bottom));
+    width: 75vw;
+    inset-inline-end: max(8px, env(safe-area-inset-right));
+    inset-block-end: max(11px, env(safe-area-inset-bottom));
     border-radius: 10px;
-    padding: 8px 10px;
-    font-size: 12px;
+    padding: 5px 10px;
+    font-size: 11px;
+    line-height: 1.35;
   }
-  .site-privacy-panel h2 { font-size: 16px; }
-  .site-privacy-actions { margin-top: 5px; gap: 6px; }
+  .site-privacy-panel h2 { margin-bottom: 3px; font-size: 15px; }
+  .site-privacy-actions { margin-top: 4px; gap: 6px; }
   .site-privacy-action { flex-grow: 1; min-height: 32px; padding-inline: 7px; }
-  .site-privacy-links { margin-top: 2px; font-size: 11px; }
+  .site-privacy-links { margin-top: 1px; font-size: 11px; }
+  .site-privacy-links .site-privacy-link { padding-block: 3px; }
 }
 @media print { .site-privacy-panel { display: none !important; } }
